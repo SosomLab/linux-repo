@@ -1,0 +1,18 @@
+# Nexa Link — pkg.sosomlab.com 등록 파일(모양 = apps/nexa-clip.toml · 규칙 = docs/ADDING-AN-APP.md)
+#
+# 앱 쪽 발행 신호 = SosomLab/nexa-link `.github/workflows/publish-packages.yml`의 linux-repo 작업
+# (릴리스가 만들어진 뒤 app-released). 자산 이름을 바꾸면 그 작업의 자산 확인 줄도 함께 바꾼다.
+# 설치하면 시스템 서비스가 등록된다(부팅 때 시작 · packaging/linux/build-deb.sh).
+#
+# ⚠️ 한 번 발행한 Release 자산은 지우거나 다시 올리지 않는다 — 서명된 색인의 해시가 그 파일을 가리킨다.
+
+package = "nexa-link"            # apt 패키지 이름(.deb Package와 같다)
+github = "SosomLab/nexa-link"    # 릴리스를 가져올 저장소
+tag_prefix = "v"                 # 태그 = v<버전>
+summary = "Peer-to-peer tunnel for RDP, Screen Sharing, SSH, and PowerShell"
+
+# 자산 이름 규칙 — {version}은 태그에서 tag_prefix를 뗀 값(packaging/linux/build-deb.sh의 산출 이름).
+[deb]
+amd64 = "nexa-link_{version}_amd64.deb"
+
+# RPM은 아직 릴리스에 없다 — 만들기 시작하면 여기에 [rpm]을 더한다.
